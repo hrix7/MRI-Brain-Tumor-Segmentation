@@ -1,0 +1,84 @@
+{
+  "data_sha256": "4db8bd729716caa4a03a413c9cc06c685ce9f61eb61f5db414fd750766a156bd",
+  "data_status": "original_synthetic_fixture_only",
+  "description": "Original two-channel 12\u00d712\u00d78 phantoms; validation-selected mean-channel threshold, Dice/IoU and physical-volume error. Not BraTS data or tumor detection.",
+  "evaluation": {
+    "candidate_thresholds": [
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "selection_split": "validation",
+    "shape_xyz": [
+      12,
+      12,
+      8
+    ],
+    "spacing_mm": [
+      1.0,
+      1.0,
+      2.0
+    ],
+    "test_cases": [
+      {
+        "absolute_volume_error_ml": 0.028,
+        "dice": 0.7111111111111111,
+        "id": "volume-4",
+        "iou": 0.5517241379310345,
+        "predicted_ml": 0.10400000000000001,
+        "reference_ml": 0.076
+      },
+      {
+        "absolute_volume_error_ml": 0.034,
+        "dice": 0.6461538461538462,
+        "id": "volume-9",
+        "iou": 0.4772727272727273,
+        "predicted_ml": 0.082,
+        "reference_ml": 0.048
+      },
+      {
+        "absolute_volume_error_ml": 0.002,
+        "dice": 0.7899159663865546,
+        "id": "volume-14",
+        "iou": 0.6527777777777778,
+        "predicted_ml": 0.11800000000000001,
+        "reference_ml": 0.12
+      }
+    ],
+    "threshold": 0.5,
+    "validation_mean_dice": [
+      0.23196167304826046,
+      0.4685323055687605,
+      0.7631077324375317,
+      0.7219484565278957,
+      0.5696356061804567
+    ]
+  },
+  "limitations": [
+    "No public biomedical dataset downloaded or trained on.",
+    "Generator labels are not clinical findings.",
+    "No clinical validity or benchmark comparison to real-data papers."
+  ],
+  "manifest_audit": {
+    "duplicate_payloads": 0,
+    "group_overlap": 0,
+    "groups": 15,
+    "records": 15,
+    "split_records": {
+      "test": 3,
+      "train": 9,
+      "validation": 3
+    }
+  },
+  "schema_version": 1,
+  "seed": 20261208,
+  "source_sha256": {
+    "config.json": "b808c1d4f20da0962dd43ff1adc6dfb77b818354693f0cf2782ebb3a0b9960c8",
+    "pipeline.py": "f825aa2f6b37930ca9bf9711845558b2000d86a6d5fda2d1f93f4d56740b16ca",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/common.py": "81e82960e1d754abf05c9176bbb8ed3a42cb12d630901d82bf53adcaf91ced4c",
+    "src/method.py": "d247f0f6d23283457c426bf3c761af67cea49ad202d21ec41364b453b70742d0"
+  }
+}

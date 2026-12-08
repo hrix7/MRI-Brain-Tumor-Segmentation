@@ -1,0 +1,5 @@
+{
+  "seed": 20261208,
+  "project": "MRI-Brain-Tumor-Segmentation",
+  "data_mode": "synthetic_only"
+}

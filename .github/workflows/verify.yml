@@ -1,0 +1,60 @@
+{
+  "name": "Daily verified synthetic baseline",
+  "on": {
+    "push": {
+      "branches": [
+        "main"
+      ]
+    },
+    "pull_request": {},
+    "workflow_dispatch": {},
+    "schedule": [
+      {
+        "cron": "41 13 * * *"
+      }
+    ]
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "verify-${{ github.ref }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "validate": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 10,
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "with": {
+            "python-version": "3.11"
+          }
+        },
+        {
+          "name": "Full tests",
+          "run": "python -m unittest discover -s tests -v"
+        },
+        {
+          "name": "Verify committed data and reports without overwriting",
+          "run": "python pipeline.py --verify"
+        },
+        {
+          "name": "Rebuild then verify",
+          "run": "python pipeline.py\npython pipeline.py --verify\ngit diff --exit-code -- results/"
+        },
+        {
+          "name": "Report",
+          "run": "cat results/report.md >> \"$GITHUB_STEP_SUMMARY\""
+        }
+      ]
+    }
+  }
+}
