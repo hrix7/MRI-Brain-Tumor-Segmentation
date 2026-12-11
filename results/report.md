@@ -32,6 +32,7 @@ Original synthetic fixtures only; no clinical performance.
     1.0,
     2.0
   ],
+  "voxel_volume_ml": 0.002,
   "test_cases": [
     {
       "id": "volume-4",
